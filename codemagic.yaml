@@ -9,9 +9,6 @@ workflows:
       cocoapods: default
       vars:
         DIEHAO_EDITION: "community"
-        DIEHAO_SERVER_URL: ""
-        DIEHAO_PRO_PUBLIC_KEY_B64: ""
-        MAAM_RELAY_URL: ""
         IPHONEOS_DEPLOYMENT_TARGET: "16.0"
         HOMEBREW_NO_AUTO_UPDATE: "1"
     scripts:
@@ -34,6 +31,7 @@ workflows:
       - name: Build unsigned iOS IPA (community edition)
         script: |
           export PATH="$HOME/.cargo/bin:$PATH"
+          unset DIEHAO_SERVER_URL DIEHAO_PRO_PUBLIC_KEY_B64 MAAM_RELAY_URL
           bash scripts/build-ios-ipa.sh
           cp src-tauri/target/ios/account-manager-ios-unsigned.ipa src-tauri/target/ios/community-ios-unsigned.ipa
     artifacts:
